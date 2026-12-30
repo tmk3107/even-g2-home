@@ -15,17 +15,25 @@
 <body>
 <main>
 <h1>Privacy Policy</h1>
-<p>Last updated: 2026-09-26</p>
+<p>Last updated: 2026-12-30</p>
 
 <h2>What the app accesses</h2>
 <p>Even G2 Home requests read-only access to Google Calendar (<code>https://www.googleapis.com/auth/calendar.readonly</code>). It reads event titles, times, locations and descriptions of the signed-in user's calendars, only to display them on that user's own Even Realities G2 glasses.</p>
+<p>Even G2 Home also requests the phone's approximate location through the Even Realities App (the <code>location</code> permission), only to show the local weather forecast and sunset time on the glasses.</p>
+<p>The app connects to two services: the developer's own server (an Amazon API Gateway endpoint in the developer's own Amazon Web Services account), which returns the calendar events, and Open-Meteo (<a href="https://open-meteo.com/">https://open-meteo.com/</a>), which returns the weather forecast.</p>
 
 <h2>How the data is used and stored</h2>
 <ul>
 <li>Calendar data is used only to display the user's own schedule. It is not sold, shared with third parties, used for advertising, or used to train AI models.</li>
 <li>The OAuth refresh token, and any calendar data the app keeps (for example a short-term cache to make the display faster), are stored only on infrastructure controlled by the user: the user's own computer or the user's own cloud account (Amazon Web Services). No one else operates or has access to that infrastructure.</li>
 <li>The app never writes to, modifies or deletes calendar data.</li>
+<li>Location is used only to request the weather forecast. The coordinates are rounded to three decimal places (about 100 m) and sent to Open-Meteo as part of the forecast request. They are not sent to the developer's server. Open-Meteo states that its web server logs may contain coordinates and are deleted after 90 days (<a href="https://open-meteo.com/en/terms">https://open-meteo.com/en/terms</a>).</li>
+<li>The most recent location is kept in the Even Realities App's storage on the user's phone, so that the weather can still be shown when the location is temporarily unavailable. If no location is available, the app uses a fixed default (Tokyo).</li>
+<li>If the location permission is denied, the app keeps working with the saved or default location.</li>
 </ul>
+
+<h2>Weather data</h2>
+<p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 
 <h2>Revoking access</h2>
 <p>Access can be revoked at any time from the Google Account page: <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.</p>
@@ -38,6 +46,9 @@
 <li>Google カレンダーを読み取り専用で読み、利用者本人のグラスに予定を表示するためだけに使います。</li>
 <li>予定のデータを第三者に渡したり、広告や AI の学習に使ったりしません。書き込み・変更・削除もしません。</li>
 <li>許可の鍵 (リフレッシュトークン) と、表示を速くするために一時的に取っておく予定のデータは、利用者本人が管理する機器またはクラウド (Amazon Web Services の本人のアカウント) にだけ保存します。</li>
+<li>天気と日没を出すために、スマートフォンのおおよその位置を Even Realities アプリ経由で取得します。位置は小数 3 桁 (約 100 m) に丸めて、天気予報の取得のために Open-Meteo に送ります。開発者のサーバーには送りません。Open-Meteo は、サーバーのログに座標が含まれうること、ログを 90 日で消すことを公表しています。</li>
+<li>直近の位置は、位置が一時的に取れないときのために、スマートフォンの Even Realities アプリの保存領域に置きます。位置の許可が無いときは、保存した位置か既定の位置 (東京) で動きます。</li>
+<li>天気のデータは Open-Meteo.com (CC BY 4.0) のものです。</li>
 <li>許可はいつでも Google アカウントの設定 (上のリンク) から取り消せます。</li>
 <li>開発者本人だけが使うアプリのため、問い合わせ窓口は設けていません。</li>
 </ul>
